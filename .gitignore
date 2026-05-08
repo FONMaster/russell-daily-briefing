@@ -1,0 +1,15 @@
+# Local / runtime
+*.pyc
+__pycache__/
+.DS_Store
+*.swp
+*.swo
+*.tmp
+*.bak
+.env
+.env.*
+
+# Generated briefing artifacts
+/tmp_briefing*.html
+hermes_briefing*.html
+hermes_briefing*.mml

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes Briefing</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #0a0a0f;
+    color: #e8e8f0;
+    line-height: 1.6;
+  }
+
+  .wrapper {
+    max-width: 760px;
+    margin: 0 auto;
+    background: #0a0a0f;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0d0d1a 0%, #12122a 50%, #0d1a2a 100%);
+    padding: 40px 48px 32px;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .logo {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #6366f1;
+    opacity: 0.9;
+  }
+  .date-badge {
+    font-size: 11px;
+    font-weight: 500;
+    color: #94a3b8;
+    letter-spacing: 0.05em;
+    text-align: right;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #f0f0ff;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .header h1 span { color: #818cf8; }
+  .scene-setter {
+    font-size: 14px;
+    color: #94a3b8;
+    font-style: italic;
+    line-height: 1.7;
+    max-width: 560px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* ── SECTION CARD ── */
+  .section {
+    margin: 0;
+    padding: 28px 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .section:nth-child(even) { background: rgba(255,255,255,0.015); }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #6366f1;
+    margin-bottom: 16px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 2px;
+    background: #6366f1;
+    border-radius: 2px;
+  }
+
+  .section h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #e8e8ff;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+
+  /* ── MUST-KNOW 5 ── */
+  .story-card {
+    background: rgba(99, 102, 241, 0.05);
+    border: 1px solid rgba(99, 102, 241, 0.15);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .story-card:last-child { margin-bottom: 0; }
+  .story-number {
+    position: absolute;
+    top: 18px; right: 18px;
+    font-size: 28px;
+    font-weight: 800;
+    color: rgba(99,102,241,0.12);
+    line-height: 1;
+  }
+  .story-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #c7d2fe;
+    margin-bottom: 8px;
+    padding-right: 32px;
+    line-height: 1.4;
+  }
+  .story-card p {
+    font-size: 13.5px;
+    color: #94a3b8;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+  .why-matters {
+    font-size: 12.5px;
+    color: #818cf8;
+    background: rgba(99,102,241,0.08);
+    padding: 8px 12px;
+    border-radius: 6px;
+    border-left: 3px solid #6366f1;
+  }
+  .why-matters strong { color: #a5b4fc; }
+
+  /* ── NUMBERED LIST ── */
+  .numbered-list { list-style: none; }
+  .numbered-list li {
+    display: flex;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 13.5px;
+    color: #cbd5e1;
+    line-height: 1.6;
+  }
+  .numbered-list li:last-child { border-bottom: none; }
+  .numbered-list li .num {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    background: rgba(99,102,241,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #818cf8;
+    margin-top: 2px;
+  }
+
+  /* ── WATCHLIST ── */
+  .watchlist-item {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .watchlist-item:last-child { border-bottom: none; }
+  .watchlist-company {
+    font-size: 13px;
+    font-weight: 600;
+    color: #a5b4fc;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .watchlist-item p {
+    font-size: 13.5px;
+    color: #94a3b8;
+    line-height: 1.6;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .badge-confirmed { background: rgba(34,197,94,0.15); color: #4ade80; }
+  .badge-estimated { background: rgba(234,179,8,0.15); color: #facc15; }
+
+  /* ── AI & TECH ── */
+  .ai-subsection { margin-bottom: 18px; }
+  .ai-subsection h4 {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #6366f1;
+    margin-bottom: 8px;
+  }
+  .ai-subsection p, .ai-subsection li {
+    font-size: 13.5px;
+    color: #94a3b8;
+    line-height: 1.65;
+  }
+
+  /* ── TABLE (Market Pulse) ── */
+  .market-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .market-table th {
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #64748b;
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .market-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: #cbd5e1;
+    vertical-align: top;
+  }
+  .market-table tr:last-child td { border-bottom: none; }
+  .market-table td:first-child { color: #e2e8f0; font-weight: 500; }
+  .up { color: #4ade80; font-weight: 600; }
+  .down { color: #f87171; font-weight: 600; }
+  .flat { color: #94a3b8; font-weight: 600; }
+
+  /* ── TALKING POINTS ── */
+  .talking-point {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    align-items: flex-start;
+  }
+  .talking-point:last-child { border-bottom: none; }
+  .tp-icon {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+  }
+  .talking-point p {
+    font-size: 14px;
+    color: #e2e8f0;
+    line-height: 1.65;
+    font-style: italic;
+  }
+
+  /* ── SPORTS ── */
+  .sport-row {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    align-items: flex-start;
+  }
+  .sport-row:last-child { border-bottom: none; }
+  .sport-team {
+    flex-shrink: 0;
+    width: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #818cf8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-top: 2px;
+  }
+  .sport-detail {
+    font-size: 13.5px;
+    color: #94a3b8;
+    line-height: 1.6;
+  }
+  .sport-detail strong { color: #e2e8f0; }
+
+  /* ── GEN-Z ── */
+  .genz-card {
+    background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(99,102,241,0.05));
+    border: 1px solid rgba(124,58,237,0.2);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .genz-term {
+    font-size: 22px;
+    font-weight: 800;
+    color: #a78bfa;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .genz-def {
+    font-size: 13.5px;
+    color: #94a3b8;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+  .genz-sentence {
+    font-size: 13.5px;
+    color: #c4b5fd;
+    font-style: italic;
+    margin-bottom: 10px;
+    padding: 10px 14px;
+    background: rgba(124,58,237,0.1);
+    border-radius: 6px;
+  }
+  .cringe-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #64748b;
+  }
+  .cringe-dots { display: flex; gap: 4px; }
+  .cringe-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(99,102,241,0.2);
+  }
+  .cringe-dot.filled { background: #7c3aed; }
+
+  /* ── GOOD NEWS ── */
+  .good-news {
+    background: rgba(34,197,94,0.05);
+    border: 1px solid rgba(34,197,94,0.15);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .good-news p {
+    font-size: 14px;
+    color: #86efac;
+    line-height: 1.7;
+  }
+
+  /* ── UNDER THE RADAR ── */
+  .radar-card {
+    background: rgba(251,191,36,0.04);
+    border: 1px solid rgba(251,191,36,0.15);
+    border-left: 3px solid #f59e0b;
+    border-radius: 0 8px 8px 0;
+    padding: 18px 20px;
+  }
+  .radar-card p {
+    font-size: 13.5px;
+    color: #fcd34d;
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding: 24px 48px 32px;
+    border-top: 1px solid rgba(99,102,241,0.15);
+    background: rgba(13,13,26,0.8);
+  }
+  .footer-sign {
+    font-size: 13px;
+    color: #64748b;
+    font-style: italic;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .footer-meta {
+    font-size: 11px;
+    color: #334155;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── BODY TEXT utilities ── */
+  p { font-size: 13.5px; color: #94a3b8; line-height: 1.7; }
+  strong { color: #e2e8f0; }
+  em { color: #94a3b8; }
+
+  /* ── REGULATORY ── */
+  .reg-item {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .reg-item:last-child { border-bottom: none; }
+  .reg-item h4 {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #fbbf24;
+    margin-bottom: 4px;
+  }
+  .reg-item p { font-size: 13px; color: #94a3b8; }
+
+  /* ── ENTERPRISE SYNTHESIS ── */
+  .synthesis p {
+    font-size: 14px;
+    color: #cbd5e1;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .synthesis p:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="logo">⬡ Hermes Intelligence</div>
+      <div class="date-badge">{{DAY_OF_WEEK}}<br>{{FULL_DATE}}</div>
+    </div>
+    <h1>Good morning, <span>Russell.</span></h1>
+    <div class="scene-setter">{{SCENE_SETTER}}</div>
+  </div>
+
+  <!-- 1. MUST-KNOW 5 -->
+  <div class="section">
+    <div class="section-label">Section 1</div>
+    <h2>Must-Know 5</h2>
+    {{MUST_KNOW_5}}
+  </div>
+
+  <!-- 2. WHAT CHANGED MOST -->
+  <div class="section">
+    <div class="section-label">Section 2</div>
+    <h2>What Changed Most</h2>
+    <ol class="numbered-list">
+      {{WHAT_CHANGED}}
+    </ol>
+  </div>
+
+  <!-- 3. WATCHLIST -->
+  <div class="section">
+    <div class="section-label">Section 3</div>
+    <h2>Watchlist</h2>
+    {{WATCHLIST}}
+  </div>
+
+  <!-- 4. AI & TECH -->
+  <div class="section">
+    <div class="section-label">Section 4</div>
+    <h2>AI &amp; Tech</h2>
+    {{AI_TECH}}
+  </div>
+
+  <!-- 5. REGULATORY & POLICY -->
+  <div class="section">
+    <div class="section-label">Section 5</div>
+    <h2>Regulatory &amp; Policy</h2>
+    {{REGULATORY}}
+  </div>
+
+  <!-- 6. WHAT IT MEANS -->
+  <div class="section">
+    <div class="section-label">Section 6</div>
+    <h2>What It Means for Enterprise Tech</h2>
+    <div class="synthesis">{{SYNTHESIS}}</div>
+  </div>
+
+  <!-- 7. MARKET PULSE -->
+  <div class="section">
+    <div class="section-label">Section 7</div>
+    <h2>Market Pulse / Key Numbers</h2>
+    <table class="market-table">
+      <thead>
+        <tr>
+          <th>Indicator</th>
+          <th>Value</th>
+          <th>Move</th>
+          <th>Context</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{MARKET_TABLE_ROWS}}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 8. WHAT TO SAY TODAY -->
+  <div class="section">
+    <div class="section-label">Section 8</div>
+    <h2>What to Say Today</h2>
+    {{TALKING_POINTS}}
+  </div>
+
+  <!-- 9. SPORTS -->
+  <div class="section">
+    <div class="section-label">Section 9</div>
+    <h2>Sports &amp; Local</h2>
+    {{SPORTS}}
+  </div>
+
+  <!-- 10. GEN-Z TERM -->
+  <div class="section">
+    <div class="section-label">Section 10</div>
+    <h2>Gen-Z Term of the Day</h2>
+    {{GENZ}}
+  </div>
+
+  <!-- 11. GOOD NEWS -->
+  <div class="section">
+    <div class="section-label">Section 11</div>
+    <h2>Good News</h2>
+    <div class="good-news"><p>{{GOOD_NEWS}}</p></div>
+  </div>
+
+  <!-- 12. UNDER THE RADAR -->
+  <div class="section">
+    <div class="section-label">Section 12</div>
+    <h2>One You Wouldn't Have Noticed</h2>
+    <div class="radar-card"><p>{{RADAR}}</p></div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-sign">{{SIGN_OFF}}</div>
+    <div class="footer-meta">HERMES INTELLIGENCE · {{FULL_DATE}} · CONFIDENTIAL</div>
+  </div>
+
+</div>
+</body>
+</html>

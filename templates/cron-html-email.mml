@@ -1,0 +1,7 @@
+From: fonmaster@gmail.com
+To: hermes@v4w.xyz
+Subject: {{SUBJECT}}
+
+<#part type=text/html>
+{{HTML_BODY}}
+<#/part>
